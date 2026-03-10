@@ -1,0 +1,27 @@
+<div class="product-card">
+  <div class="product-image">
+    <img [src]="imageUrl()" [alt]="title()" />
+  </div>
+  <div class="product-info">
+    <h3 class="product-title">{{ title() }}</h3>
+    <div class="rating">
+      @for (star of [1,2,3,4,5]; track star) {
+        <span class="star" [class.filled]="star <= Math.floor(rating())">★</span>
+      }
+      <span class="review-count">{{ reviewCount() }}</span>
+    </div>
+    <div class="price-row">
+      @if (originalPrice()) {
+        <span class="original-price">${{ originalPrice() }}</span>
+      }
+      <span class="price">${{ price() }}</span>
+      @if (originalPrice()) {
+        <span class="savings">
+          Save ${{ (originalPrice()! - price()).toFixed(2) }}
+        </span>
+      }
+    </div>
+    <span class="prime">FREE delivery</span>
+    <button class="add-to-cart">Add to Cart</button>
+  </div>
+</div>
